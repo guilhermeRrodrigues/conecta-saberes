@@ -103,9 +103,28 @@ curl http://10.42.0.1/api/status        # clientes, temperatura e carga agora
 
 A ficha do Apêndice A fica em `http://10.42.0.1/teste-de-uso.html`. Ela tem cronômetro por tarefa, a nota de 1 a 5 e um comentário. As fichas são gravadas em `/srv/conecta/dados/teste-de-uso.jsonl`, e a planilha sai em `/api/teste-de-uso.csv`.
 
+## 8. Painel de uso, volta do Mensageiro e aulas da comunidade
+
+- **Painel de uso** (`/painel.html`, `/api/uso`, `/api/uso.csv`): conta quantas vezes cada material foi aberto, por dia. Não guarda IP, nome nem horário de ninguém, só contagens em `/srv/conecta/dados/uso.json`.
+- **Aulas da comunidade** (`/professor.html`): o professor envia um PDF, MP4 ou MP3 de até 200 MB com o PIN. O envio só fica ligado se a instalação recebeu `PIN_PROFESSOR`; só o hash do PIN fica no Pi:
+  ```sh
+  sudo PIN_PROFESSOR='1234' ./central/instalar.sh
+  ```
+  A aula fica em `/srv/conecta/saida/aulas/`.
+- **Volta do Mensageiro:** no fim de cada `entregar`, o `aplicar.sh` prepara `/srv/conecta/saida/` (uso agregado e última medição), e o Mensageiro traz tudo para `mensageiro/retorno/<data>-<escola>/`. As aulas só são apagadas da Central depois de chegarem inteiras. O CSV ganha as colunas `bytes_volta` e `s_volta`.
+- **Levar as aulas para as outras escolas:** em casa, `./mensageiro/mensageiro.sh incorporar` coloca as aulas trazidas no pacote, no componente "Aulas da comunidade". A próxima entrega leva essas aulas a todas as Centrais.
+
 ## Medições e protocolo
 
 O protocolo de cada rodada de medições é escrito e commitado **antes** dos testes, em `testes/PROTOCOLO-*.md`. Os resultados ficam em `testes/resultados/`, com data, máquina e comando. As fichas de alunos e os vídeos não entram no repositório.
+
+| Script | Medição |
+|---|---|
+| `testes/carga.py` | M1: carga simulada (p50, p95, erros) |
+| `mensageiro/mensageiro.sh entregar` | M2: tempo de entrega e de volta |
+| `testes/boot.sh` | M3: da reinicialização até a página responder |
+| `testes/acessibilidade.sh` | M4: axe e Lighthouse (conformidade WCAG, não é a H3) |
+| `testes/wifi.sh` | M6: vazão do hotspot com o iperf3, rodado pela equipe |
 
 ## Licença e como citar
 

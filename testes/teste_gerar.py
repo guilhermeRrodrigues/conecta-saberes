@@ -133,5 +133,20 @@ class TesteGerar(unittest.TestCase):
         self.assertIn('href="http://10.42.0.1:8080/pt-br/learn/"', pag)
 
 
+    def test_paginas_do_painel_e_do_professor(self):
+        conteudo(self.c, base([{"tipo": "texto", "titulo": "Aula 1"}]))
+        gerar.gerar(self.c, self.s, motor="")
+        self.assertIn("Painel de uso", self.ler("painel.html"))
+        self.assertIn("aula-local", self.ler("professor.js"))
+        self.assertIn('data-item="ef/lp/Aula 1"', self.ler("etapa-ef.html"))
+        self.assertIn('href="/painel.html"', self.ler("index.html"))
+
+    def test_aula_da_comunidade_mostra_autor(self):
+        conteudo(self.c, base([{"tipo": "pdf", "titulo": "Ervas", "arquivo": "arquivos/comunidade/a.pdf",
+                                "autor": "Escola X", "aula_id": "1"}]), ["arquivos/comunidade/a.pdf"])
+        gerar.gerar(self.c, self.s, motor="")
+        self.assertIn("Aula da comunidade: Escola X", self.ler("etapa-ef.html"))
+
+
 if __name__ == "__main__":
     unittest.main()

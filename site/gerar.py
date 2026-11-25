@@ -186,11 +186,11 @@ def _url(rel):
     return "/" + "/".join(urllib.parse.quote(p) for p in os.path.normpath(rel).split(os.sep))
 
 
-def html_item(item, voz):
+def html_item(item, voz, chave=""):
     tipo = item["tipo"]
     titulo = item["titulo"]
     desc = item.get("descricao", "")
-    partes = ['<article class="item item-%s">' % tipo]
+    partes = ['<article class="item item-%s" data-item="%s">' % (tipo, e(chave or titulo))]
     partes.append('<p class="tipo">%s</p>' % ROTULO_TIPO[tipo])
     partes.append("<h3>%s</h3>" % e(titulo))
     if desc:
@@ -216,6 +216,8 @@ def html_item(item, voz):
     rodape = []
     if item.get("habilidade"):
         rodape.append('BNCC <abbr title="código da habilidade">%s</abbr>' % e(item["habilidade"]))
+    if item.get("autor"):
+        rodape.append("Aula da comunidade: %s" % e(item["autor"]))
     if item.get("fonte"):
         rodape.append("Fonte: %s" % e(item["fonte"]))
     if rodape:
@@ -232,12 +234,15 @@ def gerar(pasta_conteudo, pasta_saida, motor=None):
     voz = Voz(os.path.join(pasta_saida, "audio"), motor)
 
     # arquivos estáticos do modelo
-    for nome in ("estilo.css", "app.js", "teste-de-uso.html", "teste.js"):
+    titulos = {"teste-de-uso.html": "Teste de uso", "painel.html": "Painel de uso",
+               "professor.html": "Enviar uma aula"}
+    for nome in ("estilo.css", "app.js", "teste-de-uso.html", "teste.js",
+                 "painel.html", "painel.js", "professor.html", "professor.js"):
         origem = os.path.join(MODELO, nome)
         if nome.endswith(".html"):
             with open(origem, encoding="utf-8") as f:
                 corpo = f.read()
-            _escrever(os.path.join(pasta_saida, nome), pagina(site, "Teste de uso", corpo))
+            _escrever(os.path.join(pasta_saida, nome), pagina(site, titulos[nome], corpo))
         else:
             shutil.copyfile(origem, os.path.join(pasta_saida, nome))
 
@@ -258,6 +263,8 @@ def gerar(pasta_conteudo, pasta_saida, motor=None):
         corpo.append('<li><a href="/etapa-%s.html"><strong>%s</strong><span>%d materiais</span></a></li>'
                      % (e(et["id"]), e(et["nome"]), n))
     corpo.append("</ul>")
+    corpo.append('<p class="fonte"><a href="/painel.html">Painel de uso</a> · '
+                 '<a href="/professor.html">Professor: enviar uma aula</a></p>')
     _escrever(os.path.join(pasta_saida, "index.html"), pagina(site, site, "\n".join(corpo)))
 
     # uma página por etapa
@@ -273,7 +280,7 @@ def gerar(pasta_conteudo, pasta_saida, motor=None):
         for c in comps:
             corpo.append('<section id="%s"><h2>%s</h2>' % (e(c["id"]), e(c["nome"])))
             for item in c.get("itens", []):
-                corpo.append(html_item(item, voz))
+                corpo.append(html_item(item, voz, "%s/%s/%s" % (et["id"], c["id"], item["titulo"])))
                 total += 1
             corpo.append("</section>")
         _escrever(os.path.join(pasta_saida, "etapa-%s.html" % et["id"]),

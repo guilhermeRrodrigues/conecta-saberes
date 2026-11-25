@@ -1,0 +1,18 @@
+<p><a href="/">← Início</a></p>
+<h1>Enviar uma aula da comunidade</h1>
+<p class="aviso">O professor envia uma aula gravada ou escrita pela escola: um PDF, um vídeo MP4 ou um áudio MP3, de até 200 MB. Quando o Mensageiro passa, ele recolhe a aula e a leva para as outras escolas da rede. Envie só material da escola ou com autorização.</p>
+<form id="aula">
+  <label for="pin">PIN do professor</label>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off" required maxlength="20">
+  <label for="titulo">Título da aula</label>
+  <input id="titulo" required maxlength="120">
+  <label for="descricao">Descrição (opcional)</label>
+  <input id="descricao" maxlength="500">
+  <label for="autor">Quem fez (escola ou professor)</label>
+  <input id="autor" maxlength="120">
+  <label for="arquivo">Arquivo (PDF, MP4 ou MP3)</label>
+  <input id="arquivo" type="file" accept="application/pdf,video/mp4,audio/mpeg" required>
+  <div class="acoes"><button type="submit" class="botao">Enviar</button></div>
+</form>
+<p id="estado" role="status" aria-live="polite"></p>
+<script src="/professor.js" defer></script>

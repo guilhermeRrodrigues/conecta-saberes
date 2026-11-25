@@ -7,6 +7,7 @@ import tempfile
 import threading
 import unittest
 import urllib.error
+import urllib.parse
 import urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -83,6 +84,73 @@ class TesteApi(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as c:
             urllib.request.urlopen(self.url + "/api/nada")
         self.assertEqual(c.exception.code, 404)
+
+
+    # ------------------------------------------------ painel de uso
+    def req(self, caminho, dados, headers):
+        r = urllib.request.Request(self.url + caminho, data=dados, headers=headers)
+        try:
+            with urllib.request.urlopen(r) as resp:
+                return resp.status, json.load(resp)
+        except urllib.error.HTTPError as e:
+            return e.code, json.load(e)
+
+    def abriu(self, item):
+        return self.req("/api/abriu", json.dumps({"item": item}).encode(),
+                        {"Content-Type": "application/json"})[0]
+
+    def test_conta_aberturas_sem_ip(self):
+        for _ in range(3):
+            self.assertEqual(self.abriu("ef/lp/Aula 1"), 201)
+        self.assertEqual(self.abriu("pagina:/"), 201)
+        with urllib.request.urlopen(self.url + "/api/uso") as r:
+            u = json.load(r)
+        self.assertEqual(u["total"], 4)
+        (dia, itens), = u["dias"].items()
+        self.assertEqual(itens["ef/lp/Aula 1"], 3)
+        with open(os.path.join(self.tmp, "dados", "uso.json"), encoding="utf-8") as f:
+            bruto = f.read()
+        self.assertNotIn("127.0.0.1", bruto)  # nada que identifique quem abriu
+        with urllib.request.urlopen(self.url + "/api/uso.csv") as r:
+            linhas = r.read().decode("utf-8").lstrip("\ufeff").strip().splitlines()
+        self.assertEqual(linhas[0], "dia,item,aberturas")
+        self.assertIn("%s,ef/lp/Aula 1,3" % dia, linhas)
+
+    def test_recusa_item_invalido(self):
+        self.assertEqual(self.abriu(""), 400)
+        self.assertEqual(self.abriu("x" * 201), 400)
+        self.assertEqual(self.req("/api/abriu", b"[1]", {"Content-Type": "application/json"})[0], 400)
+
+    # ------------------------------------------- aula da comunidade
+    def aula(self, pin, corpo=b"%PDF-1.4 aula", tipo="application/pdf", titulo="Ervas da aldeia"):
+        h = {"Content-Type": tipo, "X-Titulo": urllib.parse.quote(titulo), "X-Autor": "Escola X"}
+        if pin is not None:
+            h["X-PIN"] = pin
+        return self.req("/api/aula-local", corpo, h)
+
+    def com_pin(self, pin="4321"):
+        with open(os.path.join(self.tmp, "dados", "pin-professor.sha256"), "w") as f:
+            f.write(servidor.hash_pin(pin))
+
+    def test_aula_sem_pin_configurado_fica_desligada(self):
+        os.makedirs(os.path.join(self.tmp, "dados"), exist_ok=True)
+        self.assertEqual(self.aula("4321")[0], 403)
+
+    def test_aula_com_pin(self):
+        os.makedirs(os.path.join(self.tmp, "dados"), exist_ok=True)
+        self.com_pin()
+        self.assertEqual(self.aula("0000")[0], 403)
+        self.assertEqual(self.aula("4321", tipo="text/html")[0], 415)
+        self.assertEqual(self.aula("4321", titulo="")[0], 400)
+        codigo, corpo = self.aula("4321")
+        self.assertEqual(codigo, 201)
+        pasta = os.path.join(self.tmp, "saida", "aulas")
+        with open(os.path.join(pasta, corpo["id"] + ".json"), encoding="utf-8") as f:
+            meta = json.load(f)
+        self.assertEqual(meta["titulo"], "Ervas da aldeia")
+        self.assertEqual(meta["tipo"], "pdf")
+        with open(os.path.join(pasta, meta["arquivo"]), "rb") as f:
+            self.assertEqual(f.read(), b"%PDF-1.4 aula")
 
 
 if __name__ == "__main__":

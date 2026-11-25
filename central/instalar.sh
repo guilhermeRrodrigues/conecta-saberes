@@ -11,6 +11,7 @@ SRV=/srv/conecta
 KOLIBRI_VENV=/opt/kolibri
 SSID="${SSID:-ConectaSaberes}"
 SENHA_WIFI="${SENHA_WIFI:-}"          # vazio = rede aberta
+PIN_PROFESSOR="${PIN_PROFESSOR:-}"    # vazio = envio de aulas desligado
 IP_CENTRAL=10.42.0.1
 
 passo() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
@@ -40,9 +41,16 @@ chmod +x "$OPT"/central/*.sh "$OPT"/mensageiro/*.sh
 
 passo "Pastas de dados em $SRV"
 id kolibri >/dev/null 2>&1 || useradd --system --home-dir "$SRV/kolibri" --shell /usr/sbin/nologin kolibri
-mkdir -p "$SRV"/{www,conteudo,entrada,dados,kolibri}
+mkdir -p "$SRV"/{www,conteudo,entrada,dados,kolibri,saida/aulas}
 chown -R kolibri:kolibri "$SRV/kolibri"
-chown -R "$DONO":"$DONO" "$SRV/www" "$SRV/conteudo" "$SRV/entrada" "$SRV/dados"
+chown -R "$DONO":"$DONO" "$SRV/www" "$SRV/conteudo" "$SRV/entrada" "$SRV/dados" "$SRV/saida"
+if [ -n "$PIN_PROFESSOR" ]; then
+  # guarda só o hash do PIN; o PIN nunca vai para o repositório
+  printf '%s' "$PIN_PROFESSOR" | sha256sum | cut -d' ' -f1 > "$SRV/dados/pin-professor.sha256"
+  chown "$DONO":"$DONO" "$SRV/dados/pin-professor.sha256"
+  chmod 600 "$SRV/dados/pin-professor.sha256"
+  echo "PIN do professor configurado (envio de aulas ligado)"
+fi
 if [ ! -f "$SRV/conteudo/conteudo.json" ]; then
   echo "conteúdo vazio: copiando o exemplo"
   rsync -a "$OPT/conteudo/" "$SRV/conteudo/"

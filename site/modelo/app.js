@@ -49,6 +49,26 @@
     tocador.play().catch(parar);
   });
 
+  // painel de uso: conta aberturas por item, sem IP e sem identificar quem abriu
+  function contar(item) {
+    if (!item) return;
+    var corpo = JSON.stringify({ item: item.slice(0, 200) });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon("/api/abriu", new Blob([corpo], { type: "application/json" }))) return;
+    } catch (e) {}
+    try { fetch("/api/abriu", { method: "POST", headers: { "Content-Type": "application/json" }, body: corpo, keepalive: true }); } catch (e) {}
+  }
+  contar("pagina:" + location.pathname);
+  function itemDe(el) { var a = el.closest && el.closest("[data-item]"); return a ? a.getAttribute("data-item") : ""; }
+  document.addEventListener("click", function (ev) {
+    var alvo = ev.target.closest && ev.target.closest("a.botao, button.ouvir, details.libras > summary");
+    if (alvo) contar(itemDe(alvo));
+  });
+  document.addEventListener("play", function (ev) {
+    var m = ev.target;
+    if (m.dataset && !m.dataset.contado) { m.dataset.contado = "1"; contar(itemDe(m)); }
+  }, true);
+
   // Kolibri roda na porta 8080 do mesmo aparelho
   var links = document.querySelectorAll("a[data-kolibri]");
   for (var i = 0; i < links.length; i++) {

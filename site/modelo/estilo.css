@@ -87,3 +87,8 @@ input, select, textarea { font: inherit; width: 100%; padding: .5rem; border: 3p
 .notas input { width: 1.4rem; height: 1.4rem; }
 fieldset { border: 3px solid var(--borda); border-radius: 14px; margin: 0 0 1rem; }
 .aviso { padding: .75rem 1rem; border-left: 6px solid var(--destaque); background: var(--cartao); }
+/* painel de uso e envio de aula */
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--suave); }
+td:last-child, th:last-child { text-align: right; }
+#aula label { display: block; margin-top: 1rem; font-weight: 700; }
