@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+# pacote e registros do Mensageiro (podem ter conteúdo com direitos de terceiros)
+mensageiro/pacote/
+mensageiro/retorno/
+mensageiro/atualizacoes.csv
+# arquivos de conteúdo (vídeos, Libras, PDFs) não vão ao repositório: direito de imagem e tamanho
+conteudo/arquivos/*
+!conteudo/arquivos/.gitkeep
+# fichas do teste de uso e medições cruas da Central (dados de alunos)
+*.jsonl
+dados/

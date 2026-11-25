@@ -1,0 +1,12 @@
+[Unit]
+Description=API da Central (teste de uso e status)
+After=network.target
+
+[Service]
+User=__DONO__
+ExecStart=/usr/bin/python3 /opt/conecta/central/servidor.py --porta 8090 --dados /srv/conecta/dados
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

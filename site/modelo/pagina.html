@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titulo}}</title>
+<link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="/">{{site}}</a>
+  <div class="ferramentas" role="group" aria-label="Acessibilidade">
+    <button type="button" id="contraste" aria-pressed="true">Alto contraste</button>
+    <button type="button" id="menor" aria-label="Diminuir a letra">A−</button>
+    <button type="button" id="maior" aria-label="Aumentar a letra">A+</button>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+{{corpo}}
+</main>
+<footer class="rodape">
+  <p>Rede Conecta Saberes · funciona sem internet · conteúdo organizado pela BNCC</p>
+</footer>
+</body>
+</html>

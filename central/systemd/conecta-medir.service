@@ -1,0 +1,11 @@
+[Unit]
+Description=Medição da Central (clientes, temperatura, autonomia)
+After=network.target
+
+[Service]
+User=__DONO__
+ExecStart=/opt/conecta/central/medir.sh 10 /srv/conecta/dados
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

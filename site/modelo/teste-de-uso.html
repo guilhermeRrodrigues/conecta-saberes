@@ -1,0 +1,66 @@
+<p><a href="/">← Início</a></p>
+<h1>Teste de uso</h1>
+<p class="aviso">Roteiro do Apêndice A do paper. Esta ficha é preenchida pela equipe. O participante usa o próprio celular, ligado ao Wi-Fi <strong>ConectaSaberes</strong>.</p>
+
+<form id="ficha">
+  <label for="participante">Participante</label>
+  <select id="participante" required>
+    <option value="">Escolha…</option>
+    <option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option>
+    <option>P6</option><option>P7</option><option>P8</option><option>P9</option><option>P10</option>
+  </select>
+
+  <label for="perfil">Perfil (opcional)</label>
+  <input id="perfil" placeholder="ex.: 13 anos, usa óculos, primeira vez com o sistema" maxlength="200">
+
+  <div class="tarefa" data-tarefa="1">
+    <h2>Tarefa 1: encontrar e abrir uma videoaula</h2>
+    <p class="tempo" aria-live="polite">0 s</p>
+    <div class="acoes">
+      <button type="button" class="iniciar">Iniciar</button>
+      <button type="button" class="conseguiu">Conseguiu</button>
+      <button type="button" class="nao">Não conseguiu</button>
+    </div>
+  </div>
+
+  <div class="tarefa" data-tarefa="2">
+    <h2>Tarefa 2: ouvir em áudio um texto da página inicial</h2>
+    <p class="tempo" aria-live="polite">0 s</p>
+    <div class="acoes">
+      <button type="button" class="iniciar">Iniciar</button>
+      <button type="button" class="conseguiu">Conseguiu</button>
+      <button type="button" class="nao">Não conseguiu</button>
+    </div>
+  </div>
+
+  <div class="tarefa" data-tarefa="3">
+    <h2>Tarefa 3: abrir um livro ou apostila em PDF</h2>
+    <p class="tempo" aria-live="polite">0 s</p>
+    <div class="acoes">
+      <button type="button" class="iniciar">Iniciar</button>
+      <button type="button" class="conseguiu">Conseguiu</button>
+      <button type="button" class="nao">Não conseguiu</button>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend>Nota do participante: 1 (muito difícil) a 5 (muito fácil)</legend>
+    <div class="notas">
+      <label><input type="radio" name="nota" value="1" required> 1</label>
+      <label><input type="radio" name="nota" value="2"> 2</label>
+      <label><input type="radio" name="nota" value="3"> 3</label>
+      <label><input type="radio" name="nota" value="4"> 4</label>
+      <label><input type="radio" name="nota" value="5"> 5</label>
+    </div>
+  </fieldset>
+
+  <label for="comentario">Comentário</label>
+  <textarea id="comentario" rows="3" maxlength="1000"></textarea>
+
+  <div class="acoes"><button type="submit" class="botao">Salvar na Central</button></div>
+  <p id="resultado" role="status"></p>
+</form>
+
+<h2>Respostas salvas</h2>
+<p><a class="botao" href="/api/teste-de-uso.csv">Baixar planilha (CSV)</a></p>
+<script src="/teste.js" defer></script>

@@ -1,0 +1,36 @@
+{
+  "titulo": "Rede Conecta Saberes",
+  "apresentacao": "Bem-vindo à central de estudos da escola. Aqui você encontra aulas, livros, áudios e vídeos em Libras, mesmo sem internet. Escolha a sua etapa para começar.",
+  "etapas": [
+    {
+      "id": "ef-anos-finais",
+      "nome": "Ensino Fundamental – Anos Finais",
+      "componentes": [
+        {
+          "id": "lingua-portuguesa",
+          "nome": "Língua Portuguesa",
+          "itens": [
+            {
+              "tipo": "texto",
+              "titulo": "[EXEMPLO] Como usar a Central",
+              "descricao": "Toque em Ouvir para escutar este texto. Use os botões A mais e A menos, no alto da tela, para mudar o tamanho da letra.",
+              "fonte": "Equipe Overclock"
+            }
+          ]
+        },
+        {
+          "id": "ciencias",
+          "nome": "Ciências",
+          "itens": [
+            {
+              "tipo": "kolibri",
+              "titulo": "[EXEMPLO] Biblioteca do Kolibri",
+              "descricao": "Abre a biblioteca de aulas do Kolibri. Troque este item por um canal ou uma aula específica.",
+              "url": "/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

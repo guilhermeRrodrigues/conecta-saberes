@@ -1,0 +1,14 @@
+[Unit]
+Description=Kolibri (Rede Conecta Saberes)
+After=network.target
+
+[Service]
+User=kolibri
+Group=kolibri
+Environment=KOLIBRI_HOME=/srv/conecta/kolibri
+ExecStart=/opt/kolibri/bin/kolibri start --foreground --port 8080
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,89 @@
+/* Alto contraste é o padrão; o botão troca para o tema claro. */
+:root {
+  --fundo: #000;
+  --texto: #fff;
+  --suave: #d6d6d6;
+  --destaque: #ffe600;
+  --cartao: #111;
+  --borda: #fff;
+  --foco: #00e5ff;
+}
+:root[data-tema="claro"] {
+  --fundo: #fff;
+  --texto: #111;
+  --suave: #3a3a3a;
+  --destaque: #0033a0;
+  --cartao: #f3f3f3;
+  --borda: #111;
+  --foco: #c40000;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 125%; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: Verdana, "DejaVu Sans", sans-serif;
+  line-height: 1.6;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.8rem; line-height: 1.2; margin: .5rem 0 1rem; }
+h2 { font-size: 1.35rem; margin: 2rem 0 .75rem; border-bottom: 3px solid var(--destaque); padding-bottom: .25rem; }
+h3 { font-size: 1.15rem; margin: .25rem 0 .5rem; }
+a { color: var(--destaque); text-underline-offset: .2em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 4px solid var(--foco); outline-offset: 3px; }
+
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: 1rem; background: var(--destaque); color: var(--fundo); padding: .5rem 1rem; z-index: 9; }
+
+.topo {
+  display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between;
+  padding: .75rem 1rem; border-bottom: 3px solid var(--borda);
+}
+.marca { font-weight: bold; font-size: 1.1rem; text-decoration: none; }
+.ferramentas { display: flex; gap: .4rem; }
+
+button, .botao {
+  font: inherit; font-size: 1rem; cursor: pointer;
+  min-height: 48px; min-width: 48px; padding: .4rem .9rem;
+  border: 3px solid var(--borda); border-radius: 10px;
+  background: var(--cartao); color: var(--texto);
+  display: inline-flex; align-items: center; gap: .4rem; text-decoration: none;
+}
+.botao { background: var(--destaque); color: var(--fundo); border-color: var(--destaque); font-weight: bold; }
+button[aria-pressed="true"] { background: var(--destaque); color: var(--fundo); }
+.ouvir.tocando { background: var(--destaque); color: var(--fundo); }
+
+.intro { font-size: 1.1rem; }
+.cartoes { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.cartoes a {
+  display: flex; flex-direction: column; padding: 1rem 1.25rem;
+  border: 3px solid var(--borda); border-radius: 14px; background: var(--cartao);
+  text-decoration: none; font-size: 1.15rem;
+}
+.cartoes span { color: var(--suave); font-size: .9rem; }
+.indice { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; }
+
+.item {
+  border: 3px solid var(--borda); border-radius: 14px; background: var(--cartao);
+  padding: 1rem 1.25rem; margin: 0 0 1rem;
+}
+.item .tipo { margin: 0; color: var(--suave); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+.acoes { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+.fonte { color: var(--suave); font-size: .85rem; margin: .5rem 0 0; }
+video, audio { width: 100%; margin: .5rem 0; }
+details.libras summary { cursor: pointer; font-weight: bold; padding: .5rem 0; }
+
+.rodape { text-align: center; color: var(--suave); font-size: .85rem; padding: 2rem 1rem; }
+
+/* teste de uso */
+.tarefa { border: 3px solid var(--borda); border-radius: 14px; padding: 1rem; margin: 0 0 1rem; }
+.tarefa .tempo { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+label { display: block; margin: .75rem 0 .25rem; font-weight: bold; }
+input, select, textarea { font: inherit; width: 100%; padding: .5rem; border: 3px solid var(--borda); border-radius: 10px; background: var(--fundo); color: var(--texto); }
+.notas { display: flex; gap: .4rem; flex-wrap: wrap; }
+.notas label { display: inline-flex; align-items: center; gap: .3rem; min-height: 48px; padding: 0 .8rem; border: 3px solid var(--borda); border-radius: 10px; margin: 0; }
+.notas input { width: 1.4rem; height: 1.4rem; }
+fieldset { border: 3px solid var(--borda); border-radius: 14px; margin: 0 0 1rem; }
+.aviso { padding: .75rem 1rem; border-left: 6px solid var(--destaque); background: var(--cartao); }
