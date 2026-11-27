@@ -1,0 +1,18 @@
+userTraduza para o guarani: A água do rio é importante para a comunidade.
+assistantA água do rio é importante para a comunidade. [end of text]
+
+
+
+---
+userTraduza para o guarani: Hoje vamos estudar as plantas da floresta.
+assistantHoje vamos estudar as plantas da floresta. [end of text]
+
+
+
+---
+userTraduza para o guarani: Abra o livro na página dez.
+assistantAbrir o livro na página dez. [end of text]
+
+
+
+---

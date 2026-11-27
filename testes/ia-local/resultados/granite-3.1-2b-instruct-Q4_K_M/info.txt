@@ -1,0 +1,8 @@
+arquivo=granite-3.1-2b-instruct-Q4_K_M.gguf bytes=1545295424
+exit_geracao=0
+exit_bench=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:52.61
+	Maximum resident set size (kbytes): 1870344
+	Exit status: 0
+pp 11.87 +- 2.79
+tg 10.84 +- 0.74

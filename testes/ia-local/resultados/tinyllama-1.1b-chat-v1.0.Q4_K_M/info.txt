@@ -1,0 +1,8 @@
+arquivo=tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf bytes=668788096
+exit_geracao=0
+exit_bench=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.49
+	Maximum resident set size (kbytes): 763796
+	Exit status: 0
+pp 36.96 +- 1.27
+tg 26.02 +- 1.52

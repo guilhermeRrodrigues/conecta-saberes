@@ -1,0 +1,4 @@
+llama-bench proibidas=0
+llama-bench controle_fmla=1007
+llama-completion proibidas=0
+llama-completion controle_fmla=1007
