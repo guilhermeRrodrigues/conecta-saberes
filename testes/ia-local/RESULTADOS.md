@@ -7,7 +7,7 @@ O protocolo está em `../PROTOCOLO-2026-11-27-IA-LOCAL.md` e foi publicado no co
 Durante as medições, o computador rodava outros programas (carga média entre 7 e 21). Por isso, cada medição de velocidade tem 5 repetições. A rodada final, em `resultados/rodada-final/`, começa e termina com o TinyLlama, para conferir que a velocidade não mudou ao longo da rodada: deu 26,50 tokens/s no começo e 26,54 tokens/s no fim.
 
 ## E1 e E2: memória e execução (geração de 128 tokens, contexto de 4096)
-Os modelos foram baixados com a quantização Q4_K_M (cerca de 4,8 bits por parâmetro), exceto o Granite 1B-A400M Q8_0.
+Os modelos foram baixados com a quantização Q4_K_M (cerca de 4,9 bits por parâmetro), exceto o Granite 1B-A400M Q8_0.
 
 | Modelo | Tipo | Parâmetros (total / ativos) | Arquivo | Pico de memória | Roda? |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ Os modelos foram baixados com a quantização Q4_K_M (cerca de 4,8 bits por par�
 MB = 1.048.576 bytes. O pico de memória é o "Maximum resident set size" do `/usr/bin/time -v`.
 
 Achados:
-- **Contexto padrão.** O Granite 3.1 usa por padrão um contexto de 131.072 tokens. Assim, o contêiner foi encerrado por falta de memória (sinal 9) ao carregar o modelo de 1B (`geracao-contexto-padrao-OOM.txt`). Com `-c 4096`, ele cabe com folga. Na Central, o contexto precisa ser limitado.
+- **Contexto padrão.** O Granite 3.1 usa por padrão um contexto de 131.072 tokens (`max_position_embeddings` no `config.json` do modelo). Assim, o contêiner foi encerrado por falta de memória (sinal 9) ao carregar o modelo de 1B (`geracao-contexto-padrao-OOM.txt`). Com `-c 4096`, ele cabe com folga. Na Central, o contexto precisa ser limitado.
 - **Q8 e reempacotamento.** No Q8_0, o llama.cpp reempacota os pesos para o ARM e mantém duas cópias na memória. Por isso o pico quase dobra. Com `--no-repack`, cai para 1.580 MB.
 
 ## E3: velocidade (llama-bench, 4 threads, pp512 e tg128, 5 repetições, rodada final)
@@ -46,6 +46,13 @@ A estimativa usa as duas razões, e por isso a geração aparece como faixa. É 
 
 ## E4: exemplo de tradução (Granite 3B-A800M)
 Três frases foram pedidas "em guarani". O modelo devolveu as frases em português, quase iguais (`resultados/e4-traducao/saida.txt`). O Granite não foi treinado em guarani: o model card lista 12 idiomas, e nenhum é indígena. Isso confirma que o limite para traduzir está no treino do modelo na língua, e não no aparelho.
+
+## Desvios do protocolo
+- **Granite 3.1 2B denso (Q4_K_M):** entrou depois do protocolo, como comparação com um modelo denso da mesma família.
+- **Repetições:** foram 5, e não 3, porque o computador tinha outros programas rodando.
+- **Contexto:** `-c 4096` foi acrescentado depois que o contexto padrão estourou a memória. A execução que falhou está guardada.
+- **Execução extra:** uma rodada com `--no-repack` no Q8_0, para explicar o pico de memória.
+- **Frases do E4:** foram escritas pela equipe e não tiradas de um material da Central.
 
 ## Limites
 - Não é medida no Pi: a velocidade é estimada por calibração com um benchmark de terceiros, preliminar.
